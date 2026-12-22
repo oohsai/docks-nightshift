@@ -8,12 +8,15 @@
     "noEmit": true,
     "types": [
       "node"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "quickstart.ts",
     "tools.ts",
     "skills.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "nightshift/**/*.ts",
+    "src/**/*.ts"
   ]
 }

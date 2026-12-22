@@ -11,10 +11,15 @@
     "check:scaffold": "tsx scripts/check-scaffold.ts",
     "prepack": "npm run check:scaffold",
     "live": "tsx scripts/live.ts",
-    "sonar": "sh scripts/scan.sh"
+    "sonar": "sh scripts/scan.sh",
+    "night": "tsx nightshift/cli.ts run",
+    "review": "tsx nightshift/cli.ts review",
+    "test": "tsx --test nightshift/pipeline.test.ts"
   },
   "dependencies": {
-    "@future-agi/omega-core": "1.8.3"
+    "@future-agi/omega-core": "1.8.3",
+    "@future-agi/omega-memory": "1.8.3",
+    "@future-agi/omega-sdk": "1.8.3"
   },
   "devDependencies": {
     "@sonar/scan": "^5.1.0",

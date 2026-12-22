@@ -10,6 +10,20 @@ Run `npm run typecheck` to check TypeScript.
 
 Codex configured the Omega starter, Tirion adapter and scanner. Tirion handled the live model test.
 
+## NightShift pipeline
+
+```bash
+npm run night -- "what to build"   # plan, write in parallel, verify, grade
+npm run review                     # show verified runs only
+npm test                           # offline tests of the pipeline
+```
+
+Orchestrator, parallel workers, verifier, judge and memory agents run on Omega. Models run through the `claude` CLI (`NIGHTSHIFT_CLI=tirion` to use Tirion). Agents write only under `src/`, in a separate git worktree built from the last commit. A failed medium-effort attempt is retried once at high effort, then goes to a developer. Nothing is applied for you: review `runs/<id>/change.patch`, then `git apply` it.
+
+Tests run under Node's permission model, which limits files and child processes but not the network.
+
+For the SonarQube check, start Docker and export `SONAR_TOKEN` (a user token), `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`. Set `REQUIRE_SONAR=1` to refuse runs that SonarQube did not check. `.mcp.json` gives Claude Code the same server.
+
 ## Generated Omega guide
 
 # Docks Nightshift

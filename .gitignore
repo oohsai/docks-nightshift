@@ -9,3 +9,4 @@ dist/
 .scannerwork/
 .env.*
 !.env.example
+runs/
